@@ -24,6 +24,30 @@
           "value": "第 215 类是论文对四个长度为三的模式所作弱上升序列分类中唯一未决的一类。结合论文中的其余分类，两组模式等价可将 WA-Wilf 等价类总数确定为 228。"
         }
       },
+      "review": {
+        "boundary_cases": "Each length-zero family is the singleton containing the empty list. At length one, the only weak ascent word is the zero singleton. A length-three pattern cannot occur at length zero, one or two.",
+        "correspondence": {
+          "conclusion": "The two avoider cardinalities agree for every natural-number length. The target points in the positive proof direction.",
+          "correspondence": "The target counts the same finite sets as the source after moving sequence positions from one-based to zero-based and moving pattern ranks from zero-based to one-based.",
+          "definitions": "Pages 1 and 2 define reduction, subsequence occurrence, weak ascents and weak ascent sequences. The target realizes these with an increasing rank map, list sublists and adjacent pairs.",
+          "hypotheses": "The word domain is finite lists of naturals. Each word begins with zero if nonempty, obeys the preceding-prefix bound and avoids every pattern of its specified family.",
+          "reviewer": "site-review-qMQSWlRuRX5cTn5LKjAIdcGrj3-A0pZ4tk2TT2p1zT0",
+          "scope": "The target resolves the equality in Class 215. The total of 228 follows when the rest of the article's classification is included, and the Class 73 succession rules are a separate construction issue.",
+          "source_statement": "Section 1 defines WA-Wilf equivalence by equality at every nonnegative length. Section 4 and Table 2 on page 38 identify Class 215 as the open comparison between the two quadruples."
+        },
+        "dependencies": "The frozen Lean file defines the predicates with Mathlib alone. The separate solution imports the fixed upstream theorem and proves that arrow-free containment agrees with the local classical predicate.",
+        "domains": "Words are lists of naturals and lengths include zero. Each side uses four length-three classical patterns, and each set of fixed-length weak ascent words is finite by the position bounds.",
+        "evidence": {
+          "audit_sha256": "472a137224b0699a882ee787a708f2181811a036c30ad96a78f8fefd258cfbc6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5635ec2e99ae7ce5238a32c96654bf413c2ceee3bff7874d5c241b451e092ab0"
+        },
+        "nonvacuity": "The all-zero word belongs to each avoider set at every length because all displayed patterns contain at least two ranks and the weak ascent condition is satisfied by zero entries.",
+        "preparer": "site-publication-69c5786f3374176b85ad32616e0b8691041191da",
+        "reviewer": "site-review-qMQSWlRuRX5cTn5LKjAIdcGrj3-A0pZ4tk2TT2p1zT0",
+        "source_sha256": "062bd4188c18e1850b3cfd83bde90c351e252a6952107cc14d920b64a4214882",
+        "target_digest": "bc69438dd9ef3cb8416368eba7673b46ce4b44d2eaeed59eb24c44beba3d55a6"
+      },
       "source": {
         "authors": [
           "David Callan",
@@ -35,7 +59,7 @@
         "revision": "69c5786f3374176b85ad32616e0b8691041191da",
         "sha256": "062bd4188c18e1850b3cfd83bde90c351e252a6952107cc14d920b64a4214882"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bc69438dd9ef3cb8416368eba7673b46ce4b44d2eaeed59eb24c44beba3d55a6"
     }
   }

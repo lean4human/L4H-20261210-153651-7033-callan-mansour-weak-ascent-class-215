@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite sequence $u=(u_1,\\ldots,u_m)$ of nonnegative integers, let $\\operatorname{wasc}(u)$ count the indices $j$ with $1\\le j<m$ and $u_j\\le u_{j+1}$.",
+      "id": "weak-ascent-count",
+      "lean_fragment": "def class215WeakAscents (word : List ℕ) : ℕ :=\n  ((word.zip word.tail).filter fun pair => pair.1 ≤ pair.2).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A weak ascent sequence $a=(a_1,\\ldots,a_n)$ has $a_1=0$ when $n>0$ and satisfies\n$$\na_i\\le 1+\\operatorname{wasc}(a_1,\\ldots,a_{i-1})\\qquad (2\\le i\\le n).\n$$",
+      "id": "initial-letter-and-prefix-bound",
+      "lean_fragment": "def class215IsWeakAscent (word : List ℕ) : Prop :=\n  ∀ i < word.length, word.getD i 0 ≤ if i = 0 then 0 else 1 + class215WeakAscents (word.take i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty sequence is included for $n=0$.",
+      "id": "empty-sequence",
+      "lean_fragment": "def class215Avoiders (n : ℕ) (patterns : List (List ℕ)) : Set (List ℕ) :=\n  {word | word.length = n ∧ class215IsWeakAscent word ∧\n    ∀ pattern ∈ patterns, ¬ class215Occurs pattern word}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A sequence contains a pattern if some subsequence reduces to that pattern when its distinct values are replaced, in increasing order, by $0,1,\\ldots$. Equal entries receive the same rank.",
+      "id": "classical-pattern-occurrence",
+      "lean_fragment": "def class215Occurs (pattern word : List ℕ) : Prop :=\n  ∃ values : ℕ → ℕ,\n    (∀ i, 1 ≤ i → i < pattern.foldr max 0 → values i < values (i + 1)) ∧\n    (∀ i, 1 ≤ i → i ≤ pattern.foldr max 0 → values i ∈ word) ∧\n    (pattern.map values).Sublist word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a set $B$ of patterns, let $\\mathrm{WA}_n(B)$ be the weak ascent sequences of length $n$ that avoid every pattern in $B$.",
+      "id": "avoider-sets",
+      "lean_fragment": "def class215Avoiders (n : ℕ) (patterns : List (List ℕ)) : Set (List ℕ) :=\n  {word | word.length = n ∧ class215IsWeakAscent word ∧\n    ∀ pattern ∈ patterns, ¬ class215Occurs pattern word}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are the two pattern sets in Callan and Mansour’s Class 215 WA-Wilf equivalent? That is, for every integer $n\\ge 0$, does\n$$\n\\bigl|\\mathrm{WA}_n(\\{100,101,110,201\\})\\bigr|\n=\n\\bigl|\\mathrm{WA}_n(\\{021,101,201,210\\})\\bigr|\n$$\nhold?",
+      "id": "universal-class-215-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (class215Avoiders n [[2, 1, 1], [2, 1, 2], [2, 2, 1], [3, 1, 2]]).ncard =\n    (class215Avoiders n [[1, 3, 2], [2, 1, 2], [3, 1, 2], [3, 2, 1]]).ncard",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-69c5786f3374176b85ad32616e0b8691041191da",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the Class 215 equality of the two weak-ascent avoidance counts at every nonnegative length. It encodes ordinary subsequence patterns starting at rank one and includes the empty word.",
+      "credit": "David Callan and Toufik Mansour record the open case in the 2025 article at Table 2 on page 38. Trureturing proves the equality for every length in WeakAscentClass215.result at the fixed revision 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+      "motivation": "Callan and Mansour reduced their count of WA-Wilf classes of four length-three patterns to a single unresolved comparison. Class 215 determines whether the total is 228 or 229.",
+      "statement": "For a finite sequence $u=(u_1,\\ldots,u_m)$ of nonnegative integers, let $\\operatorname{wasc}(u)$ count the indices $j$ with $1\\le j<m$ and $u_j\\le u_{j+1}$. A weak ascent sequence $a=(a_1,\\ldots,a_n)$ has $a_1=0$ when $n>0$ and satisfies\n$$\na_i\\le 1+\\operatorname{wasc}(a_1,\\ldots,a_{i-1})\\qquad (2\\le i\\le n).\n$$\nThe empty sequence is included for $n=0$.\n\nA sequence contains a pattern if some subsequence reduces to that pattern when its distinct values are replaced, in increasing order, by $0,1,\\ldots$. Equal entries receive the same rank. For a set $B$ of patterns, let $\\mathrm{WA}_n(B)$ be the weak ascent sequences of length $n$ that avoid every pattern in $B$.\n\nAre the two pattern sets in Callan and Mansour’s Class 215 WA-Wilf equivalent? That is, for every integer $n\\ge 0$, does\n$$\n\\bigl|\\mathrm{WA}_n(\\{100,101,110,201\\})\\bigr|\n=\n\\bigl|\\mathrm{WA}_n(\\{021,101,201,210\\})\\bigr|\n$$\nhold?",
+      "title": "WA-Wilf equivalence for weak ascent sequences in Callan–Mansour Class 215"
+    },
+    "zh": {
+      "contribution": "冻结目标把第 215 类写成两个弱上升序列避模式集合的逐长度基数等式，长度包括零。Lean 用从一开始的秩编码经典子序列模式。",
+      "credit": "David Callan 与 Toufik Mansour 在 2025 年论文第 38 页表 2 中将第 215 类标为开放问题。Trureturing 在固定提交 5c944556f920f3b2806b458e82866ad0544e7b5b 的 WeakAscentClass215.result 中证明了所有长度下的等式。",
+      "motivation": "Callan 和 Mansour 对四个长度为三的模式进行弱上升序列分类，最终只留下第 215 类的一项等价性问题。其答案决定等价类总数是 228 还是 229。",
+      "statement": "对于有限非负整数序列 $u=(u_1,\\ldots,u_m)$，令 $\\operatorname{wasc}(u)$ 为满足 $1\\le j<m$ 且 $u_j\\le u_{j+1}$ 的下标 $j$ 的个数。弱上升序列 $a=(a_1,\\ldots,a_n)$ 在 $n>0$ 时满足 $a_1=0$，并且\n$$\na_i\\le 1+\\operatorname{wasc}(a_1,\\ldots,a_{i-1})\\qquad (2\\le i\\le n).\n$$\n当 $n=0$ 时计入空序列。\n\n将一个子序列中互异的值按从小到大的顺序依次替换为 $0,1,\\ldots$，相等的项取同一编号。若所得序列恰为某模式，则原序列包含该模式。对于模式集合 $B$，记 $\\mathrm{WA}_n(B)$ 为所有避开 $B$ 中每个模式的长度为 $n$ 的弱上升序列组成的集合。\n\nCallan 和 Mansour 的第 215 类所列的两组模式是否 WA-Wilf 等价？即对每个整数 $n\\ge 0$，下式是否成立？\n$$\n\\bigl|\\mathrm{WA}_n(\\{100,101,110,201\\})\\bigr|\n=\n\\bigl|\\mathrm{WA}_n(\\{021,101,201,210\\})\\bigr|\\,.\n$$",
+      "title": "Callan–Mansour 第 215 类弱上升序列的 WA-Wilf 等价性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153651-7033-callan-mansour-weak-ascent-class-215",
+  "review_scope": {
+    "boundary_cases": "Each length-zero family is the singleton containing the empty list. At length one, the only weak ascent word is the zero singleton. A length-three pattern cannot occur at length zero, one or two.",
+    "correspondence": {
+      "conclusion": "The two avoider cardinalities agree for every natural-number length. The target points in the positive proof direction.",
+      "correspondence": "The target counts the same finite sets as the source after moving sequence positions from one-based to zero-based and moving pattern ranks from zero-based to one-based.",
+      "definitions": "Pages 1 and 2 define reduction, subsequence occurrence, weak ascents and weak ascent sequences. The target realizes these with an increasing rank map, list sublists and adjacent pairs.",
+      "hypotheses": "The word domain is finite lists of naturals. Each word begins with zero if nonempty, obeys the preceding-prefix bound and avoids every pattern of its specified family.",
+      "reviewer": "site-review-qMQSWlRuRX5cTn5LKjAIdcGrj3-A0pZ4tk2TT2p1zT0",
+      "scope": "The target resolves the equality in Class 215. The total of 228 follows when the rest of the article's classification is included, and the Class 73 succession rules are a separate construction issue.",
+      "source_statement": "Section 1 defines WA-Wilf equivalence by equality at every nonnegative length. Section 4 and Table 2 on page 38 identify Class 215 as the open comparison between the two quadruples."
+    },
+    "dependencies": "The frozen Lean file defines the predicates with Mathlib alone. The separate solution imports the fixed upstream theorem and proves that arrow-free containment agrees with the local classical predicate.",
+    "domains": "Words are lists of naturals and lengths include zero. Each side uses four length-three classical patterns, and each set of fixed-length weak ascent words is finite by the position bounds.",
+    "nonvacuity": "The all-zero word belongs to each avoider set at every length because all displayed patterns contain at least two ranks and the weak ascent condition is satisfied by zero entries.",
+    "preparer": "site-publication-69c5786f3374176b85ad32616e0b8691041191da",
+    "reviewer": "site-review-qMQSWlRuRX5cTn5LKjAIdcGrj3-A0pZ4tk2TT2p1zT0",
+    "source_sha256": "062bd4188c18e1850b3cfd83bde90c351e252a6952107cc14d920b64a4214882",
+    "target_digest": "bc69438dd9ef3cb8416368eba7673b46ce4b44d2eaeed59eb24c44beba3d55a6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Callan",
+      "Toufik Mansour"
+    ],
+    "locator": "§1, p. 2, paragraph after Theorem 2, and §4, Table 2, p. 38, Class 215 (“Open”).",
+    "path": "README.md",
+    "prior_credit": "Callan and Mansour published the classification with Class 215 open and tabulated its common counts through length 10. Trureturing proves the equality for every length at commit 5c944556f920f3b2806b458e82866ad0544e7b5b, in D5.S3.Combinatorics.WeakAscent.WeakAscentClass215.result.",
+    "revision": "69c5786f3374176b85ad32616e0b8691041191da",
+    "sha256": "062bd4188c18e1850b3cfd83bde90c351e252a6952107cc14d920b64a4214882"
+  },
+  "source_digest": "062bd4188c18e1850b3cfd83bde90c351e252a6952107cc14d920b64a4214882",
+  "sources": {
+    "README.md": {
+      "sha256": "062bd4188c18e1850b3cfd83bde90c351e252a6952107cc14d920b64a4214882"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Count the adjacent pairs in weakly increasing order. -/\ndef class215WeakAscents (word : List ℕ) : ℕ :=\n  ((word.zip word.tail).filter fun pair => pair.1 ≤ pair.2).length\n\n/-- The first letter is zero, and each later letter is bounded using its preceding prefix. -/\ndef class215IsWeakAscent (word : List ℕ) : Prop :=\n  ∀ i < word.length, word.getD i 0 ≤ if i = 0 then 0 else 1 + class215WeakAscents (word.take i)\n\n/-- Patterns use ranks starting at one. A mapped pattern must appear as a subsequence. -/\ndef class215Occurs (pattern word : List ℕ) : Prop :=\n  ∃ values : ℕ → ℕ,\n    (∀ i, 1 ≤ i → i < pattern.foldr max 0 → values i < values (i + 1)) ∧\n    (∀ i, 1 ≤ i → i ≤ pattern.foldr max 0 → values i ∈ word) ∧\n    (pattern.map values).Sublist word\n\ndef class215Avoiders (n : ℕ) (patterns : List (List ℕ)) : Set (List ℕ) :=\n  {word | word.length = n ∧ class215IsWeakAscent word ∧\n    ∀ pattern ∈ patterns, ¬ class215Occurs pattern word}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (class215Avoiders n [[2, 1, 1], [2, 1, 2], [2, 2, 1], [3, 1, 2]]).ncard =\n    (class215Avoiders n [[1, 3, 2], [2, 1, 2], [3, 1, 2], [3, 2, 1]]).ncard\n",
+    "state": "preparing",
+    "target_digest": "bc69438dd9ef3cb8416368eba7673b46ce4b44d2eaeed59eb24c44beba3d55a6"
+  },
+  "target_id": "proposition"
+}
