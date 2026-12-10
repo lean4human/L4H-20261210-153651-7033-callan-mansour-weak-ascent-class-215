@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153651-7033-callan-mansour-weak-ascent-class-215",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite sequence $u=(u_1,\\ldots,u_m)$ of nonnegative integers, let $\\operatorname{wasc}(u)$ count the indices $j$ with $1\\le j<m$ and $u_j\\le u_{j+1}$. A weak ascent sequence $a=(a_1,\\ldots,a_n)$ has $a_1=0$ when $n>0$ and satisfies\n$$\na_i\\le 1+\\operatorname{wasc}(a_1,\\ldots,a_{i-1})\\qquad (2\\le i\\le n).\n$$\nThe empty sequence is included for $n=0$.\n\nA sequence contains a pattern if some subsequence reduces to that pattern when its distinct values are replaced, in increasing order, by $0,1,\\ldots$. Equal entries receive the same rank. For a set $B$ of patterns, let $\\mathrm{WA}_n(B)$ be the weak ascent sequences of length $n$ that avoid every pattern in $B$.\n\nAre the two pattern sets in Callan and Mansour’s Class 215 WA-Wilf equivalent? That is, for every integer $n\\ge 0$, does\n$$\n\\bigl|\\mathrm{WA}_n(\\{100,101,110,201\\})\\bigr|\n=\n\\bigl|\\mathrm{WA}_n(\\{021,101,201,210\\})\\bigr|\n$$\nhold?",
+          "title": "WA-Wilf equivalence for weak ascent sequences in Callan–Mansour Class 215",
+          "value": "Class 215 is the sole unresolved case in the paper’s classification of quadruples of length-three patterns for weak ascent sequences. The equivalence yields 228 WA-Wilf classes using the rest of the classification."
+        },
+        "zh": {
+          "statement": "对于有限非负整数序列 $u=(u_1,\\ldots,u_m)$，令 $\\operatorname{wasc}(u)$ 为满足 $1\\le j<m$ 且 $u_j\\le u_{j+1}$ 的下标 $j$ 的个数。弱上升序列 $a=(a_1,\\ldots,a_n)$ 在 $n>0$ 时满足 $a_1=0$，并且\n$$\na_i\\le 1+\\operatorname{wasc}(a_1,\\ldots,a_{i-1})\\qquad (2\\le i\\le n).\n$$\n当 $n=0$ 时计入空序列。\n\n将一个子序列中互异的值按从小到大的顺序依次替换为 $0,1,\\ldots$，相等的项取同一编号。若所得序列恰为某模式，则原序列包含该模式。对于模式集合 $B$，记 $\\mathrm{WA}_n(B)$ 为所有避开 $B$ 中每个模式的长度为 $n$ 的弱上升序列组成的集合。\n\nCallan 和 Mansour 的第 215 类所列的两组模式是否 WA-Wilf 等价？即对每个整数 $n\\ge 0$，下式是否成立？\n$$\n\\bigl|\\mathrm{WA}_n(\\{100,101,110,201\\})\\bigr|\n=\n\\bigl|\\mathrm{WA}_n(\\{021,101,201,210\\})\\bigr|\\,.\n$$",
+          "title": "Callan–Mansour 第 215 类弱上升序列的 WA-Wilf 等价性",
+          "value": "第 215 类是论文对四个长度为三的模式所作弱上升序列分类中唯一未决的一类。结合论文中的其余分类，两组模式等价可将 WA-Wilf 等价类总数确定为 228。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Callan",
+          "Toufik Mansour"
+        ],
+        "locator": "§1, p. 2, paragraph after Theorem 2, and §4, Table 2, p. 38, Class 215 (“Open”).",
+        "path": "README.md",
+        "prior_credit": "Callan and Mansour published the classification with Class 215 open and tabulated its common counts through length 10. Trureturing proves the equality for every length at commit 5c944556f920f3b2806b458e82866ad0544e7b5b, in D5.S3.Combinatorics.WeakAscent.WeakAscentClass215.result.",
+        "revision": "69c5786f3374176b85ad32616e0b8691041191da",
+        "sha256": "062bd4188c18e1850b3cfd83bde90c351e252a6952107cc14d920b64a4214882"
+      },
+      "state": "preparing",
+      "target_digest": "bc69438dd9ef3cb8416368eba7673b46ce4b44d2eaeed59eb24c44beba3d55a6"
+    }
+  }
 }
