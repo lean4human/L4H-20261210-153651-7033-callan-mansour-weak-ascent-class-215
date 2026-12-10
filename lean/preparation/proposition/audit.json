@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty or singleton list produces no pairs and has weak ascent count zero. A pair of equal entries is counted.",
+      "clause": "weak-ascent-count",
+      "conclusion": "The length of the filtered list equals the number of weak ascents defined in the manuscript and on page 2 of the paper.",
+      "definitions": "Zipping the list and its tail pairs each entry with its immediate successor. The filter retains a pair precisely when the earlier entry is at most the later entry.",
+      "dependencies": "The count uses list zip, tail, filter and natural order from Mathlib. The target supplies the weak ascent definition itself.",
+      "hypotheses": "The word is a finite sequence of nonnegative integers, represented by a list of natural numbers.",
+      "nonvacuity": "The count distinguishes the pair of two equal zeros from the decreasing pair with entries one and zero.",
+      "quantifiers": "The definition counts every valid adjacent index of the finite input list exactly once.",
+      "scope_and_credit": "Callan and Mansour use the weak ascent statistic in their definition in Section 1 on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no index to check for the empty list. At length one the sole condition is that its entry is zero.",
+      "clause": "initial-letter-and-prefix-bound",
+      "conclusion": "The Lean predicate enforces the initial zero and the upper bound of one plus the number of weak ascents in the preceding prefix.",
+      "definitions": "The zero index branch bounds the natural entry by zero. At a later zero-based index i, the first i entries are exactly the preceding prefix in the manuscript.",
+      "dependencies": "The later bound uses the previously defined weak ascent count. The index guard makes every getD read an entry of the actual list.",
+      "hypotheses": "The opening paragraph gives the nonnegative integer sequence domain. The indexed constraints apply at in-range positions of a word over the naturals.",
+      "nonvacuity": "The all-zero word satisfies the predicate at every length. A word starting with one fails the first-position constraint.",
+      "quantifiers": "Each position strictly less than the word length is checked. The manuscript numbers these positions from one and Lean numbers them from zero.",
+      "scope_and_credit": "The recurrence is the weak ascent definition in Section 1, page 2, of Callan and Mansour's paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length-zero conclusion has value one equals one, with a unique admissible list on each side.",
+      "clause": "empty-sequence",
+      "conclusion": "The empty list belongs to both avoider sets at length zero, giving cardinality one on each side.",
+      "definitions": "The unique list of length zero is the empty list. Its weak ascent conditions hold because there are no in-range indices.",
+      "dependencies": "List length, the indexed weak ascent predicate, and the length bound for sublists account for this boundary case.",
+      "hypotheses": "All patterns in the two displayed lists have length three and containment requires a mapped sublist of that same length.",
+      "nonvacuity": "The explicit empty list witnesses the length-zero avoider set for each displayed pattern family.",
+      "quantifiers": "Length zero belongs to the universal natural-number domain. A word admitted at that length has length exactly zero.",
+      "scope_and_credit": "The paper quantifies over n greater than or equal to zero on page 2 and includes the zero index in the union on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A word of length less than three contains none of the displayed patterns. Repeated ranks in patterns such as 100 require equal values.",
+      "clause": "classical-pattern-occurrence",
+      "conclusion": "For each displayed pattern the order-preserving relabeling characterizes exactly the classical subsequences with that reduced form.",
+      "definitions": "A strictly increasing rank-to-value map preserves relative order, and repeated uses of one rank recover the same natural value. Sublist permits gaps while preserving the order of positions.",
+      "dependencies": "The maximum of each encoded pattern gives the last rank. Every rank occurs in that pattern, so the matched sublist also supplies the recorded membership of each rank value.",
+      "hypotheses": "The eight displayed pattern entries use consecutive ranks starting at zero in the paper. The Lean lists add one to each pattern rank.",
+      "nonvacuity": "The word with entries one, zero and zero is a length-three witness for the occurrence of the pattern 100 in the ambient word domain.",
+      "quantifiers": "Occurrence asserts existence of a rank-to-value function whose image of the entire pattern is a sublist of the word.",
+      "scope_and_credit": "The reduced-form and classical containment definitions are on pages 1 and 2. The one-based rank encoding is a feature of the Lean presentation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lengths below three the pattern tests hold for all weak ascent words. For each fixed length every entry has a finite bound from its position.",
+      "clause": "avoider-sets",
+      "conclusion": "The resulting set is precisely the family denoted WA sub n of B in the manuscript and on page 2 of the paper.",
+      "definitions": "Each mathematical pattern set is represented by a list. Universal nonoccurrence over list members depends only on the set of patterns listed.",
+      "dependencies": "The avoider definition combines the indexed weak ascent predicate and the classical occurrence predicate of the same target file.",
+      "hypotheses": "A candidate word has natural entries and length n. The listed constraints refer to classical subsequence occurrence.",
+      "nonvacuity": "The all-zero word is a weak ascent sequence at every length and avoids both lists since every displayed pattern uses at least two distinct ranks.",
+      "quantifiers": "Membership requires the stated length, the weak ascent property, and nonoccurrence of every member of the given pattern list.",
+      "scope_and_credit": "Callan and Mansour define the weak-ascent avoider sets in Section 1 on page 2, and Table 2 identifies the two lists for Class 215.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero has one avoider on each side. The finite agreement for lengths one through ten in Table 5 addresses only those instances of the universal claim.",
+      "clause": "universal-class-215-equality",
+      "conclusion": "The positively oriented equality is the proposition asked about in Table 2, Class 215. At each fixed length ncard counts ordinary finite cardinality.",
+      "definitions": "Adding one to each digit gives the left lists 211, 212, 221, 312 and the right lists 132, 212, 312, 321. The theorem compares their avoider cardinalities.",
+      "dependencies": "Expanding the target definitions gives the two cardinalities in Trureturing's fixed claim215. The occurrence bridge identifies the empty-arrow case with ordinary subsequence containment.",
+      "hypotheses": "Every word counted satisfies the same weak ascent predicate and the respective four classical avoidance conditions. The theorem has no additional parameters or premises.",
+      "nonvacuity": "At every length the all-zero word belongs to both finite avoider sets. Each noninitial entry is bounded above by its zero-based position.",
+      "quantifiers": "The target requires equality for each natural number n, including zero, over both entire avoider sets at that length.",
+      "scope_and_credit": "Callan and Mansour marked the question open in 2025. Trureturing's fixed result proves the full equality. The count of 228 classes also uses the rest of the paper's classification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5635ec2e99ae7ce5238a32c96654bf413c2ceee3bff7874d5c241b451e092ab0",
+  "repository": "lean4human/L4H-20261210-153651-7033-callan-mansour-weak-ascent-class-215",
+  "reviewer_operation": "site-review-qMQSWlRuRX5cTn5LKjAIdcGrj3-A0pZ4tk2TT2p1zT0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and Lean target cover the weak ascent count, the initial zero and the prefix upper bound, the length-zero convention, reduced-form containment, avoidance of every member of a pattern set and the universal equality for the two exact Class 215 quadruples. These clauses follow the definitions in Section 1 and the question in Table 2. The paper's Appendix B reports only the ten initial counts, while the later Trureturing declaration covers every natural-number length.",
+  "source_digest": "062bd4188c18e1850b3cfd83bde90c351e252a6952107cc14d920b64a4214882",
+  "target_id": "proposition"
+}
